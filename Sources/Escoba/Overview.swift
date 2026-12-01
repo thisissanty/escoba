@@ -39,10 +39,14 @@ struct OverviewView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 560, alignment: .leading)
-            ScanControls()
-            Text("macOS va a pedir permiso para leer Documentos, Escritorio y Descargas. Es necesario para medirlos.")
-                .font(.callout)
-                .foregroundStyle(.tertiary)
+            if model.fullAccess {
+                ScanControls()
+                Label("Acceso total al disco concedido. macOS no va a preguntar carpeta por carpeta.", systemImage: "checkmark.circle")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            } else {
+                AccessSetup()
+            }
         }
     }
 
@@ -84,11 +88,52 @@ struct OverviewView: View {
                         Text("macOS no dejó leer \(model.denied.count) carpetas, así que no entran en la cuenta.")
                             .fixedSize(horizontal: false, vertical: true)
                         Button("Dar acceso total al disco…") { model.openFullDiskAccess() }.buttonStyle(.link)
+                        Text("Es un solo permiso y se da una vez. Después hay que cerrar y volver a abrir Escoba.")
+                            .font(.callout).foregroundStyle(.secondary)
                     }
                 }
                 .padding(.top, 20)
             }
             ScanControls(compact: true).padding(.top, 24)
+        }
+    }
+}
+
+/// Paso inicial: un solo permiso, una sola vez, en lugar de un aviso por carpeta.
+struct AccessSetup: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Un solo permiso, una sola vez").font(.headline)
+            Text("Con «Acceso total al disco», macOS deja de preguntar carpeta por carpeta y Escoba puede medir todo, incluida la Papelera.")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 6) {
+                step(1, "Abrir la configuración con el botón de abajo.")
+                step(2, "Activar Escoba en la lista. Si no aparece, sumarla con el botón +.")
+                step(3, "Aceptar cuando macOS ofrezca cerrar y volver a abrir Escoba.")
+            }
+            HStack(spacing: 12) {
+                Button("Abrir Configuración del Sistema…") { model.openFullDiskAccess() }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .keyboardShortcut(.defaultAction)
+                Button("Analizar sin ese permiso") { model.startScan() }
+            }
+            .padding(.top, 4)
+            Text("Sin el permiso, macOS pregunta por cada carpeta y algunas quedan sin medir.")
+                .font(.callout)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(18)
+        .frame(maxWidth: 560, alignment: .leading)
+        .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 10))
+    }
+
+    private func step(_ number: Int, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text("\(number).").monospacedDigit().foregroundStyle(.secondary)
+            Text(text).fixedSize(horizontal: false, vertical: true)
         }
     }
 }

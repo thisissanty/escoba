@@ -82,11 +82,22 @@ final class AppModel {
     var outcome: CleanOutcome?
     var total: Int64 = 0
     var free: Int64 = 0
+    /// Acceso total al disco: con él, macOS no pregunta carpeta por carpeta.
+    var fullAccess = false
 
     private var cancel = CancelFlag()
     private var dupCancel = CancelFlag()
 
-    init() { refreshDisk() }
+    init() {
+        refreshDisk()
+        refreshAccess()
+        // Al volver de Configuración del Sistema se vuelve a mirar el permiso.
+        NotificationCenter.default.addObserver(forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            Task { @MainActor in sharedModel.refreshAccess() }
+        }
+    }
+
+    func refreshAccess() { fullAccess = Permissions.hasFullDiskAccess() }
 
     func refreshDisk() {
         let capacity = Disk.capacity()
@@ -314,6 +325,7 @@ final class AppModel {
     }
 
     func openFullDiskAccess() {
+        refreshAccess()
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
             NSWorkspace.shared.open(url)
         }

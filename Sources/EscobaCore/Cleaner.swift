@@ -117,6 +117,19 @@ public enum Cleaner {
     }
 }
 
+public enum Permissions {
+    /// Verdadero si macOS ya le dio a la app «Acceso total al disco».
+    /// La base de permisos del sistema solo se puede abrir con ese acceso.
+    public static func hasFullDiskAccess() -> Bool {
+        for path in [NSHomeDirectory() + "/Library/Application Support/com.apple.TCC/TCC.db",
+                     "/Library/Application Support/com.apple.TCC/TCC.db"] {
+            let fd = open(path, O_RDONLY)
+            if fd >= 0 { close(fd); return true }
+        }
+        return false
+    }
+}
+
 public enum Disk {
     public static func capacity() -> (total: Int64, free: Int64) {
         let url = URL(fileURLWithPath: NSHomeDirectory())
