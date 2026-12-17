@@ -41,6 +41,7 @@ struct ContentView: View {
                     }
                 }
                 .scrollBounceBehavior(.basedOnSize)
+                PlumeroLink()
                 DiskFooter()
             }
             .navigationSplitViewColumnWidth(min: 230, ideal: 250, max: 300)
@@ -74,6 +75,36 @@ struct ContentView: View {
         case .big: return model.big.isEmpty ? nil : Text("\(model.big.count)")
         default: return nil
         }
+    }
+}
+
+/// Enlace a Plumero, la app hermana: Escoba mira el disco, Plumero la memoria.
+/// Si no está instalada, lleva a la página de donde se baja.
+struct PlumeroLink: View {
+    private static let bundleID = "app.plumero.mac"
+    private static let download = URL(string: "https://github.com/thisissanty/plumero/releases/latest")!
+
+    var body: some View {
+        let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: Self.bundleID)
+        Button {
+            if let app { NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration()) }
+            else { NSWorkspace.shared.open(Self.download) }
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "memorychip").foregroundStyle(.secondary).frame(width: 18)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(app != nil ? "Abrir Plumero" : "Conseguir Plumero")
+                    Text("Si la Mac anda lenta: memoria y procesos").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .overlay(alignment: .top) { Divider() }
+        .help(app != nil ? "Abre Plumero, la app hermana de Escoba" : "Abre la página de descarga de Plumero")
     }
 }
 

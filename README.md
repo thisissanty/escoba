@@ -47,3 +47,7 @@ dist/Escoba.app/Contents/MacOS/Escoba --scan ~
 ## Licencia
 
 MIT.
+
+## Junto con Plumero
+
+Escoba mira el disco; [Plumero](https://github.com/thisissanty/plumero), la app hermana, mira la memoria y los procesos cuando la Mac anda lenta. Al pie de la barra lateral hay un enlace que la abre, o que lleva a su descarga si no está instalada.
