@@ -2,23 +2,41 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>Escoba</string>
-    <key>CFBundleDisplayName</key><string>Escoba</string>
-    <key>CFBundleIdentifier</key><string>app.escoba.mac</string>
-    <key>CFBundleExecutable</key><string>Escoba</string>
-    <key>CFBundleIconFile</key><string>Escoba</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.1.0</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>CFBundleDevelopmentRegion</key><string>es</string>
-    <key>LSMinimumSystemVersion</key><string>14.0</string>
-    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
-    <key>NSHighResolutionCapable</key><true/>
-    <key>NSPrincipalClass</key><string>NSApplication</string>
-    <key>NSAppleEventsUsageDescription</key><string>Escoba le pide al Finder que vacíe la Papelera cuando se lo indicás.</string>
-    <key>NSDesktopFolderUsageDescription</key><string>Escoba lee el Escritorio para medir cuánto ocupa.</string>
-    <key>NSDocumentsFolderUsageDescription</key><string>Escoba lee Documentos para medir cuánto ocupa.</string>
-    <key>NSDownloadsFolderUsageDescription</key><string>Escoba lee Descargas para medir cuánto ocupa.</string>
-    <key>NSHumanReadableCopyright</key><string>Código abierto, licencia MIT.</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleDisplayName</key>
+	<string>Escoba</string>
+	<key>CFBundleExecutable</key>
+	<string>Escoba</string>
+	<key>CFBundleIconFile</key>
+	<string>Escoba</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.escoba.mac</string>
+	<key>CFBundleName</key>
+	<string>Escoba</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.1</string>
+	<key>CFBundleVersion</key>
+	<string>2</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Escoba le pide al Finder que vacíe la Papelera cuando se lo indicás.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Escoba lee el Escritorio para medir cuánto ocupa.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Escoba lee Documentos para medir cuánto ocupa.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Escoba lee Descargas para medir cuánto ocupa.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Código abierto, licencia MIT.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
 </dict>
 </plist>
